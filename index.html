@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HEIC Converter Pro</title>
+    <meta name="description" content="ブラウザ上でHEICファイルをPNG/JPEG/GIF/BMPに相互変換。プライバシー重視のローカル処理。">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries -->
+    <!-- heic2any for decoding HEIC -->
+    <script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
+    <!-- libheif-js for encoding HEIC (WASM) - Note: This might need specific handling for WASM loading -->
+    <script src="https://cdn.jsdelivr.net/npm/libheif-js@1.17.1/libheif/libheif.min.js"></script>
+    <!-- piexifjs for Metadata -->
+    <script src="https://cdn.jsdelivr.net/npm/piexifjs@1.0.6/piexif.js"></script>
+    <!-- JSZip for batch download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>HEIC Converter <span class="pro-badge">Pro</span></h1>
+            <p>ブラウザだけで完結。高速・安全な画像変換ツール。</p>
+        </header>
+
+        <main>
+            <!-- Drop Zone -->
+            <section id="drop-zone" class="glass-panel drop-zone">
+                <div class="drop-content">
+                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <h2>ファイルをここにドロップ</h2>
+                    <p>または <span class="browse-btn">ファイルを選択</span></p>
+                    <input type="file" id="file-input" multiple accept=".heic,.heif,.png,.jpg,.jpeg,.gif,.bmp" hidden>
+                </div>
+            </section>
+
+            <!-- Settings -->
+            <section class="glass-panel settings-panel">
+                <h3>変換設定</h3>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label for="target-format">出力フォーマット</label>
+                        <select id="target-format">
+                            <option value="image/jpeg">JPEG</option>
+                            <option value="image/png">PNG</option>
+                            <option value="image/heic">HEIC (Experimental)</option>
+                            <option value="image/gif">GIF</option>
+                            <option value="image/bmp">BMP</option>
+                        </select>
+                    </div>
+                    <div class="setting-item" id="quality-setting">
+                        <label for="quality">画質 (JPEG/HEICのみ)</label>
+                        <div class="range-wrapper">
+                            <input type="range" id="quality" min="0.1" max="1.0" step="0.1" value="0.8">
+                            <span id="quality-value">80%</span>
+                        </div>
+                    </div>
+                    <div class="setting-item checkbox-item">
+                        <input type="checkbox" id="preserve-exif" checked>
+                        <label for="preserve-exif">Exif情報を保持する</label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- File List -->
+            <section id="file-list-section" class="glass-panel file-list-section hidden">
+                <div class="section-header">
+                    <h3>変換リスト</h3>
+                    <div class="actions">
+                        <button id="clear-all-btn" class="secondary-btn">すべてクリア</button>
+                        <button id="convert-all-btn" class="primary-btn">すべて変換</button>
+                    </div>
+                </div>
+                <ul id="file-list" class="file-list">
+                    <!-- File items will be added here -->
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 HEIC Converter Pro. Local processing only.</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="heic-converter.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
